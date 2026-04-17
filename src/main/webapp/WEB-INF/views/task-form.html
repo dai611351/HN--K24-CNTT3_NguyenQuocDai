@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Task</title>
+    <style>
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Add New Task</h2>
+
+<form th:action="@{/tasks}" th:object="${taskItem}" method="post">
+
+    <div>
+        Title:
+        <input type="text" th:field="*{title}" />
+        <div class="error" th:errors="*{title}"></div>
+    </div>
+
+    <div>
+        Deadline:
+        <input type="date" th:field="*{deadline}" />
+        <div class="error" th:errors="*{deadline}"></div>
+    </div>
+
+    <div>
+        Priority:
+        <select th:field="*{priority}">
+            <option value="">--Select--</option>
+            <option value="HIGH">HIGH</option>
+            <option value="MEDIUM">MEDIUM</option>
+            <option value="LOW">LOW</option>
+        </select>
+        <div class="error" th:errors="*{priority}"></div>
+    </div>
+
+    <br/>
+    <button type="submit">Save</button>
+
+</form>
+
+</body>
+</html>
